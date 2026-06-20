@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **Odoo**: sync articles from the Odoo Knowledge app (Odoo v18) via the external JSON-RPC API. Auth with `ODOO_URL`, `ODOO_DB`, `ODOO_USERNAME` and `ODOO_API_KEY`. Restrict which company/companies to read from with the `company=` source parameter (e.g. `odoo:?company=My Company,Subsidiary BV`) or the `ODOO_COMPANIES` env var — companies may be given by name or numeric id. The article tree is mirrored as folders.
+
 ## [0.3.6] - 2026-05-28
 
 ### Added

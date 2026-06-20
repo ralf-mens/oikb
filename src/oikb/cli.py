@@ -273,6 +273,11 @@ def _resolve_connector(source: str, branch: str | None = None, path: str | None 
             limit=int(parsed.get("limit", "1000")),
         )
 
+    if source.startswith("odoo:"):
+        from oikb.connectors.odoo import OdooConnector, parse_odoo_source
+        parsed = parse_odoo_source(source)
+        return OdooConnector(companies=parsed["companies"])
+
     # Default: local filesystem.
     from oikb.connectors.filesystem import FilesystemConnector
     return FilesystemConnector(source)

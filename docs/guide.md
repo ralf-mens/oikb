@@ -23,6 +23,7 @@ A complete guide to syncing content into Open WebUI Knowledge Bases.
   - [Cloud Storage (S3 / GCS / Azure)](#cloud-storage-s3--gcs--azure)
   - [SharePoint](#sharepoint)
   - [Nextcloud](#nextcloud)
+  - [Odoo](#odoo)
   - [All Connectors](#all-connectors)
 - [Filtering](#filtering)
   - [Include / Exclude Globs](#include--exclude-globs)
@@ -342,15 +343,58 @@ sources:
     interval: 1h
 ```
 
+### Odoo
+
+Sync articles from the Odoo **Knowledge** app (Odoo v18) via the external
+JSON-RPC API:
+
+```bash
+export ODOO_URL=https://mycompany.odoo.com
+export ODOO_DB=mycompany
+export ODOO_USERNAME=svc_docs@mycompany.com
+export ODOO_API_KEY=your-api-key
+
+# All articles the user can access:
+oikb sync "odoo:" --kb-id your-kb-id
+
+# Only articles from one company:
+oikb sync "odoo:?company=My Company" --kb-id your-kb-id
+
+# Multiple companies (comma-separated names or numeric ids):
+oikb sync "odoo:?company=My Company,Subsidiary BV" --kb-id your-kb-id
+oikb sync "odoo:?company=1,3" --kb-id your-kb-id
+```
+
+`ODOO_API_KEY` accepts a generated API key (Settings → Account Security →
+Developer API Keys) or the user's password. Each article becomes a Markdown
+file; the article tree is mirrored as folders.
+
+**Multi-company:** set the company filter via the `company=` source parameter
+or the `ODOO_COMPANIES` env var (comma-separated). Companies can be referenced
+by name or numeric id. When a filter is set, the connector returns articles
+belonging to those companies **plus** company-shared articles (articles with no
+company), since those are visible within every company. Omit the filter to sync
+everything the configured user can access.
+
+#### .oikb.yaml example
+
+```yaml
+sources:
+  - name: odoo-knowledge
+    source: "odoo:?company=My Company,Subsidiary BV"
+    kb-id: abc123
+    interval: 1h
+```
+
 ### All Connectors
 
-45 connectors available. See the full list:
+46 connectors available. See the full list:
 
 | Category | Sources |
 |---|---|
 | **Git** | GitHub, GitLab, Bitbucket |
 | **Cloud Storage** | S3, GCS, Azure Blob, Dropbox, R2, Google Drive, SharePoint, Nextcloud, Egnyte, Oracle Cloud |
-| **Wikis & KBs** | Confluence, Notion, BookStack, Discourse, GitBook, Guru, Outline, Slab, Document360, DokuWiki, Google Sites |
+| **Wikis & KBs** | Confluence, Notion, BookStack, Discourse, GitBook, Guru, Outline, Slab, Document360, DokuWiki, Google Sites, Odoo Knowledge |
 | **Ticketing** | Jira, Linear, Zendesk, Freshdesk, Asana, ClickUp, Airtable, ServiceNow, ProductBoard |
 | **Messaging** | Slack, Discord, Microsoft Teams, Gmail, Zulip |
 | **Meetings** | Gong, Fireflies |
